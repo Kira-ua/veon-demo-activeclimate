@@ -1,0 +1,74 @@
+/* Hallmark · shape: plan-in-scale (field-plan, pidbir, catalogue-flat, two banks, dimension line, phone) · genre: modern-minimal · theme: custom · job: buy (+hire) · idea: "Усе починається з площі вашої кімнати: головна — план приміщення в масштабі" · vibe: "точний план, бірюза бренду, один дзвінок"
+ * paper: #F2F7F6 · accent: #01B5A6 · display: Commissioner · body: Wix Madefor Text · hero: H1 beside five nested rooms drawn to scale on the brand-teal field · nav: light bar with the phone number as text · footer: paper-2 in three parts (brand line, future sections, channels and confirmed socials) · imagery: none · signature: five rooms in true scale, tapping your own area opens the picker with that area and a call button for it
+ * axes: light/grotesk-heavy/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (no client photos), carried by the code-drawn plan, catalogue walls and the Dnipro scheme instead of stock */
+/* Hallmark · answered F4 · the paper button is the same primary inverted for the night sections, one filled action per screen */
+/* Hallmark · answered F20 · district lists are single columns read top to bottom, the count is real Kyiv geography */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #F2F7F6;          /* paper */
+  --color-bg-2: #E3EFED;        /* paper-2: wells, footer */
+  --color-text: #0B2826;        /* ink */
+  --color-text-muted: #44605D;  /* ink-muted, light backgrounds only */
+  --color-field: #01B5A6;       /* brand teal field, ink text only */
+  --color-accent: #00675F;      /* deep teal: links, outlines, active */
+  --color-night: #062B29;       /* dark sections */
+  --color-night-muted: #9FBDB9; /* secondary text on night */
+  --color-heat: #B83A27;        /* heating only */
+  --color-rule: #B9CFCC;        /* decorative plan lines */
+  --color-on-dark: #F2F7F6;
+  --color-accent-ink: var(--color-bg); /* text on deep-teal fills */
+  --focus: var(--color-text);
+
+  /* type */
+  --font-display: "Commissioner", system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-25: 1.5625rem;
+  --fs-31: 1.9375rem;
+  --fs-39: 2.4375rem;
+  --fs-61: 3.8125rem;
+  --fs-h1: clamp(2.5rem, 5.8vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3.8125rem);
+  --fs-giant: clamp(3rem, 9vw, 8rem);
+
+  /* space: 4/8 rhythm */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 144px;
+  --space: 20px;
+  --container: 1320px;
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  /* shape and lines */
+  --radius: 0;
+  --wall: 3px;
+  --line: 2px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+}
+@media (min-width: 768px) {
+  :root { --space: 24px; }
+}
+/* Self-hosted fonts (OFL, files in /public/fonts, licences beside them). Cyrillic subset covers і ї є ґ. */
+@font-face { font-family: "Commissioner"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/commissioner-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Commissioner"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/commissioner-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Wix Madefor Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/wix-madefor-text-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/wix-madefor-text-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Wix Madefor Text"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/wix-madefor-text-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/wix-madefor-text-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }

@@ -1,0 +1,98 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { TEL, NOTE } from "../data/site";
+// Kyiv administrative districts are public geography; the client states on-duty installers in every district (C-013)
+// and warehouses on both banks (geography[0], no addresses).
+const right = ["Голосіївський", "Оболонський", "Печерський", "Подільський", "Святошинський", "Солом'янський", "Шевченківський"];
+const left = ["Дарницький", "Деснянський", "Дніпровський"];
+const route = ["Дзвінок і безкоштовний прорахунок потужності", "Виїзд із фото- та відеофіксацією", "Монтаж черговою бригадою вашого району"];
+const services = ["Монтаж і демонтаж кондиціонерів, зокрема мульти-спліт і комерційних систем", "Чистка кондиціонерів", "Діагностика", "Зимовий сервіс", "Монтаж і чистка бойлерів"];
+---
+<Section id="montazh" rec="R-005" class="section night montazh">
+  <div class="container">
+    <h2 class="section__title montazh__title">Монтаж і сервіс власними бригадами у кожному районі столиці</h2>
+
+    <div class="city">
+      <div class="bank bank--right">
+        <h3 class="bank__name">Правий берег</h3>
+        <p class="bank__store muted">Склад на правому березі</p>
+        <ul class="bank__districts">{right.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div class="river" aria-hidden="true">
+        <svg class="river__v" viewBox="0 0 40 400" preserveAspectRatio="none"><path d="M20 0 C 34 60, 6 110, 18 170 S 36 280, 16 330 S 22 380, 20 400" /></svg>
+        <svg class="river__h" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 C 60 34, 110 6, 170 18 S 280 36, 330 16 S 380 22, 400 20" /></svg>
+        <span class="river__name">Дніпро</span>
+      </div>
+      <div class="bank bank--left">
+        <h3 class="bank__name">Лівий берег</h3>
+        <p class="bank__store muted">Склад на лівому березі</p>
+        <ul class="bank__districts">{left.map((d) => <li>{d}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="montazh__bottom">
+      <div>
+        <h3 class="montazh__sub">Як проходить монтаж</h3>
+        <ol class="route">{route.map((s) => <li>{s}</li>)}</ol>
+      </div>
+      <div>
+        <h3 class="montazh__sub">Послуги</h3>
+        <ul class="services">{services.map((s) => <li>{s}</li>)}</ul>
+        <div class="montazh__actions">
+          <a class="btn btn--paper" href={TEL}><Icon name="phone" /> <span class="nowrap">Записатися на монтаж</span></a>
+          <FutureLink note={NOTE}>Усі послуги й ціни</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .montazh__title { max-width: 22ch; }
+  .city { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-7); }
+  .bank { display: grid; gap: var(--s-2); align-content: start; padding-block: var(--s-5); }
+  .bank__name { font: 700 var(--fs-18)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-field); }
+  .bank__store { font-size: var(--fs-16); }
+  .bank__districts { display: flex; flex-wrap: wrap; column-gap: var(--s-5); row-gap: var(--s-1); margin-top: var(--s-3); }
+  .nowrap { white-space: nowrap; }
+  .bank__districts li { font: 800 var(--fs-25)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--color-on-dark); }
+  .river { position: relative; min-height: 56px; display: flex; align-items: center; justify-content: center; }
+  .river svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-field); stroke-width: 10; vector-effect: non-scaling-stroke; }
+  .river__v { display: none; }
+  .river__name {
+    position: absolute; right: 0; top: 100%; transform: translateY(-100%);
+    font-size: var(--fs-14); font-weight: 700; color: var(--color-field);
+  }
+
+  .montazh__bottom { display: grid; gap: var(--s-6); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--color-text-muted); }
+  .montazh__sub { font: 700 var(--fs-18)/1.3 var(--font-body); letter-spacing: 0; margin-bottom: var(--s-4); color: var(--color-night-muted); }
+  /* Route: one line with drawn joints, no numbered circles */
+  .route { display: grid; gap: var(--s-4); counter-reset: step; }
+  .route li { position: relative; padding-left: var(--s-6); font: 800 var(--fs-20)/1.25 var(--font-display); letter-spacing: -0.01em; }
+  .route li::before { content: ""; position: absolute; left: 0; top: .55em; width: 24px; height: var(--line); background: var(--color-field); }
+  .route li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: .55em; height: calc(100% + var(--s-4)); width: var(--line); background: var(--color-field); }
+  .services { display: grid; gap: var(--s-2); }
+  .services li { padding-left: var(--s-4); position: relative; }
+  .services li::before { content: ""; position: absolute; left: 0; top: .75em; width: 8px; height: var(--line); background: var(--color-field); }
+  .montazh__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-6); }
+
+  @media (min-width: 768px) {
+    .city { grid-template-columns: minmax(0, 1fr) 8% minmax(0, 1fr); min-height: 380px; }
+    .river { min-height: 0; }
+    .river__v { display: block; }
+    .river__h { display: none; }
+    .river__name { right: auto; left: calc(100% + var(--s-2)); top: auto; bottom: 0; transform: none; }
+    .bank { padding-block: 0; }
+    .bank--right { padding-right: var(--s-5); text-align: right; justify-items: end; }
+    .bank__districts { flex-direction: column; }
+    .bank--right .bank__districts { align-items: flex-end; }
+    .bank--left { padding-left: var(--s-5); }
+    .bank__districts li { font-size: var(--fs-31); }
+  }
+  @media (min-width: 1024px) {
+    .montazh__bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); }
+    .route { grid-auto-flow: row; }
+  }
+</style>

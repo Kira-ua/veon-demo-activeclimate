@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { TEL, VIBER, TELEGRAM, PHONE_TEXT, SOCIALS, NOTE } from "../data/site";
+const future = ["Каталог", "Монтаж і сервіс", "Оплата і доставка", "Розстрочка", "Опт", "Про компанію", "Блог", "Контакти", "Політика конфіденційності"];
+---
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top"><img src="/img/logo-active-climate.png" width="359" height="172" alt="Active Climate, на початок сторінки" decoding="async" /></a>
+      <p class="muted">Active Climate, з 2009 року. Кондиціонери, опалення та інженерна техніка з монтажем у Києві.</p>
+    </div>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Розділи сайту</h2>
+      <ul>{future.map((f) => <li><FutureLink note={NOTE}>{f}</FutureLink></li>)}</ul>
+    </div>
+    <div class="ftr__col">
+      <h2 class="ftr__h">Зв'язок</h2>
+      <ul>
+        <li><a class="ftr__a num" href={TEL}>{PHONE_TEXT}</a></li>
+        <li><a class="ftr__a" href={VIBER}>Viber</a></li>
+        <li><a class="ftr__a" href={TELEGRAM}>Telegram</a></li>
+      </ul>
+      <h2 class="ftr__h ftr__h--gap">Соцмережі</h2>
+      <ul data-rec="S-R101">{SOCIALS.map((s) => <li><a class="ftr__a" href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-bg-2); padding-block: var(--s-7) var(--s-6); font-size: var(--fs-16); }
+  .ftr__grid { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+  .ftr__logo { display: inline-block; }
+  .ftr__logo img { height: 64px; width: auto; }
+  .ftr__brand p { margin-top: var(--s-4); max-width: 32ch; }
+  .ftr__h { font: 700 var(--fs-14)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-text-muted); margin-bottom: var(--s-2); }
+  .ftr__h--gap { margin-top: var(--s-5); }
+  .ftr__a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 4px; transition: color var(--dur-fast) var(--ease-out); }
+  .ftr__a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+  .ftr__col :global(.future-link) { font-weight: 400; }
+  @media (min-width: 768px) { .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ftr__brand { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) { .ftr__brand { grid-column: auto; } }
+  @media (min-width: 1024px) { .ftr__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); } }
+</style>

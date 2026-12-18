@@ -1,0 +1,102 @@
+---
+import Icon from "./Icon.astro";
+import { AREAS, TEL, VIBER, TELEGRAM, PHONE_TEXT } from "../data/site";
+// Rooms drawn to scale: side ∝ √area, common bottom-right corner. Largest first so smaller rooms sit on top.
+const rooms = [...AREAS].reverse();
+---
+<section id="hero" class="hero" data-rec="R-001,G-R001" aria-labelledby="hero-title">
+  <div class="container hero__in">
+    <div class="hero__text">
+      <h1 id="hero-title" data-rec="SEO-R02">Кондиціонери та опалення з монтажем у Києві</h1>
+      <p class="hero__lead">Назвіть площу кімнати, і менеджер безкоштовно порахує потужність приблизно за 5 хвилин та назве ціну з монтажем.</p>
+      <div class="hero__actions">
+        <a class="btn hero__call" href={TEL} data-rec="R-003"><Icon name="phone" /> <span class="num">Подзвонити {PHONE_TEXT}</span></a>
+        <div class="hero__pair">
+          <a class="btn btn--ghost" href={VIBER}><Icon name="viber" /> Viber</a>
+          <a class="btn btn--ghost" href={TELEGRAM}><Icon name="telegram" /> Telegram</a>
+        </div>
+      </div>
+      <p class="hero__facts">З 2009 року. Чергові монтажники в кожному районі столиці. Можна частинами від monobank.</p>
+    </div>
+    <nav class="plan" aria-label="Оберіть площу кімнати для підбору">
+      {rooms.map((r, i) => (
+        <a
+          class:list={["plan__room", `plan__room--${r.value}`, { "plan__room--open": r.value === "70" }]}
+          href="#pidbir"
+          data-area={r.value}
+          style={`--side:${r.side}%; --i:${rooms.length - 1 - i}`}
+          aria-label={`Кімната ${r.label} м², підібрати техніку`}
+        >
+          <span class="plan__label num" aria-hidden="true">{r.label}<span class="plan__unit"> м²</span></span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --hero-h: max(560px, calc(78svh - var(--header-h)));
+    background: var(--color-field); color: var(--color-text); --focus: var(--color-text);
+    padding-top: var(--header-h); overflow: clip;
+  }
+  .hero__in { position: relative; display: flex; flex-direction: column; padding-top: var(--s-6); }
+  .hero__text { position: relative; z-index: 2; max-width: 40rem; }
+  h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.025em; max-width: 12ch; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .hero__lead { margin-top: var(--s-4); font-size: var(--fs-18); line-height: 1.5; max-width: 34ch; }
+  .hero__actions { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+  .hero__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
+  .hero__facts { margin-top: var(--s-5); font-size: var(--fs-16); max-width: 46ch; }
+
+  /* The plan: nested squares sharing the bottom-right corner */
+  .plan {
+    position: relative; z-index: 1; align-self: flex-end;
+    width: min(100%, 360px); aspect-ratio: 1; margin-top: var(--s-6);
+  }
+  .plan__room {
+    position: absolute; right: 0; bottom: 0; width: var(--side); height: var(--side);
+    border: var(--line) solid var(--color-text); border-bottom: 0;
+    color: var(--color-text); text-decoration: none;
+  }
+  .plan__room::before {
+    content: ""; position: absolute; inset: 0; background: var(--color-text);
+    opacity: 0; transition: opacity var(--dur-mid) var(--ease-out);
+  }
+  .plan__room:hover::before, .plan__room:focus-visible::before { opacity: .1; }
+  .plan__room:focus-visible { outline-offset: -6px; }
+  .plan__room--open { border-top-style: dashed; border-left-style: dashed; }
+  .plan__label {
+    position: absolute; left: var(--s-2); top: var(--s-1);
+    font: 800 var(--fs-20)/1 var(--font-display); letter-spacing: -0.01em;
+  }
+  .plan__unit { font-size: .7em; }
+  .plan__room--25 .plan__label, .plan__room--35 .plan__label, .plan__room--50 .plan__label { display: none; }
+
+  @media (min-width: 600px) {
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; }
+    .hero__pair { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+    .plan { width: min(100%, 440px); }
+    .plan__room--25 .plan__label, .plan__room--35 .plan__label, .plan__room--50 .plan__label { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .hero__in { min-height: var(--hero-h); padding-top: var(--s-7); padding-bottom: var(--s-6); }
+    .hero__in { --plan-w: min(calc(var(--hero-h) - var(--s-6)), 46vw, 640px); }
+    .hero__text { max-width: min(42rem, calc(100% - var(--plan-w) - var(--s-6))); }
+    h1 { max-width: 11ch; }
+    .hero__lead { font-size: var(--fs-20); }
+    .plan {
+      position: absolute; right: 0; bottom: 0; margin: 0;
+      width: var(--plan-w);
+    }
+    .plan__label { font-size: var(--fs-25); left: var(--s-3); top: var(--s-2); }
+  }
+
+  /* Motion 1: the plan assembles from the shared corner, smallest first. Text is visible at once. */
+  @keyframes room-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  :global(.js) .plan__room { transform-origin: 100% 100%; animation: room-in 360ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+  @media (max-width: 599px) { :global(.js) .plan__room { animation-delay: 0ms; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .plan__room { animation: none; }
+    .plan__room::before { transition: none; }
+  }
+</style>

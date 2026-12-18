@@ -1,0 +1,177 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { AREAS, TEL, VIBER, NOTE } from "../data/site";
+const types = [
+  { value: "flat", label: "Квартира", checked: true },
+  { value: "house", label: "Будинок", checked: false },
+  { value: "office", label: "Комерційне приміщення", checked: false },
+];
+const rooms = [...AREAS].reverse();
+---
+<Section id="pidbir" rec="R-004" class="section pidbir">
+  <div class="container pidbir__grid">
+    <div class="pidbir__controls">
+      <h2 class="section__title">Яка площа кімнати?</h2>
+      <p class="pidbir__intro">Оберіть тип приміщення і площу. Ми не питаємо про BTU і кіловати: точну потужність порахує менеджер.</p>
+
+      <fieldset class="pick">
+        <legend class="pick__legend">Тип приміщення</legend>
+        <div class="pick__row pick__row--type">
+          {types.map((t) => (
+            <label class="chip chip--type">
+              <input class="visually-hidden" type="radio" name="room-type" value={t.value} checked={t.checked} />
+              <span class="chip__check"><Icon name="check" size={18} /></span>
+              <span>{t.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="pick">
+        <legend class="pick__legend">Площа кімнати</legend>
+        <div class="pick__row pick__row--area">
+          {AREAS.map((a) => (
+            <label class="chip chip--area">
+              <input class="visually-hidden" type="radio" name="room-area" value={a.value} id={`area-${a.value}`} checked={a.value === "25"} />
+              <span class="chip__check"><Icon name="check" size={18} /></span>
+              <span class="num">{a.label} м²</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="pidbir__status" aria-live="polite" data-status>Обрано: квартира, ~25 м². Менеджер порахує точну потужність безкоштовно.</p>
+      <div class="pidbir__actions">
+        <a class="btn" href={TEL} data-cta><Icon name="phone" /> <span data-cta-text>Підібрати кондиціонер для&nbsp;~25&nbsp;м²</span></a>
+        <a class="btn btn--ghost" href={VIBER}><Icon name="viber" /> Запитати у Viber</a>
+      </div>
+      <p class="pidbir__more"><FutureLink note={NOTE}>Як підібрати кондиціонер за потужністю</FutureLink></p>
+    </div>
+
+    <div class="pidbir__result">
+      <div class="pplan" aria-hidden="true">
+        {rooms.map((r) => (
+          <div class:list={["proom", `proom--${r.value}`, { "proom--open": r.value === "70" }]} style={`--side:${r.side}%`}>
+            <span class="proom__fill"></span>
+          </div>
+        ))}
+        {AREAS.map((a) => (
+          <span class={`pnum pnum--${a.value} num`}>{a.label}<span class="pnum__unit"> м²</span></span>
+        ))}
+        <span class="pnum pnum--empty">Оберіть площу</span>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .pidbir__grid { display: grid; gap: var(--s-6); }
+  .pidbir__intro { margin-top: var(--s-4); max-width: 40ch; color: var(--color-text-muted); }
+  .pick { border: 0; padding: 0; margin: var(--s-6) 0 0; min-width: 0; }
+  .pick__legend { padding: 0; margin-bottom: var(--s-3); font-weight: 700; font-size: var(--fs-16); }
+  .pick__row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .pick__row--area { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .chip {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 56px; padding: var(--s-2) var(--s-4);
+    border: var(--line) solid var(--color-text); background: var(--color-bg); color: var(--color-text);
+    font-weight: 700; font-size: var(--fs-16); cursor: pointer; user-select: none;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .chip--type { min-height: 48px; }
+  .chip:hover { background: var(--color-bg-2); }
+  .chip:active { transform: scale(0.98); }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .chip:has(input:checked) { background: var(--color-text); color: var(--color-bg); }
+  .chip:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+  .chip__check { display: none; }
+  .chip:has(input:checked) .chip__check { display: inline-flex; }
+
+  /* Plan to scale: rooms share the bottom-right corner */
+  .pplan { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin-inline: auto; }
+  .pplan::after {
+    content: ""; position: absolute; inset: calc(-1 * var(--s-2)); border: var(--line) solid var(--color-heat);
+    opacity: 0; transition: opacity var(--dur-mid) var(--ease-out); pointer-events: none;
+  }
+  :global(.pidbir):has(input[value="house"]:checked) .pplan::after { opacity: 1; }
+  .proom { position: absolute; right: 0; bottom: 0; width: var(--side); height: var(--side); border: var(--line) solid var(--color-text); }
+  .proom--open { border-top-style: dashed; border-left-style: dashed; }
+  .proom__fill { position: absolute; inset: 0; background: var(--color-field); opacity: 0; transition: opacity var(--dur-mid) var(--ease-out); }
+  :global(.pidbir):has(#area-20:checked) .proom--20 .proom__fill,
+  :global(.pidbir):has(#area-25:checked) .proom--25 .proom__fill,
+  :global(.pidbir):has(#area-35:checked) .proom--35 .proom__fill,
+  :global(.pidbir):has(#area-50:checked) .proom--50 .proom__fill,
+  :global(.pidbir):has(#area-70:checked) .proom--70 .proom__fill { opacity: 1; }
+
+  .pnum {
+    position: absolute; right: var(--s-4); bottom: var(--s-2);
+    font: 800 clamp(3rem, 1.5rem + 5vw, 7rem)/0.95 var(--font-display); letter-spacing: -0.03em;
+    opacity: 0; transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .pnum__unit { font-size: .3em; letter-spacing: 0; }
+  .pnum--empty { font: 700 var(--fs-18)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-text-muted); bottom: var(--s-4); opacity: 1; }
+  :global(.pidbir):has(input[name="room-area"]:checked) .pnum--empty { opacity: 0; }
+  :global(.pidbir):has(#area-20:checked) .pnum--20,
+  :global(.pidbir):has(#area-25:checked) .pnum--25,
+  :global(.pidbir):has(#area-35:checked) .pnum--35,
+  :global(.pidbir):has(#area-50:checked) .pnum--50,
+  :global(.pidbir):has(#area-70:checked) .pnum--70 { opacity: 1; }
+
+  .pidbir__status { margin-top: var(--s-5); font-weight: 700; }
+  .pidbir__actions { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+  .pidbir__more { margin-top: var(--s-4); }
+
+  @media (min-width: 600px) {
+    .pick__row--area { display: flex; }
+    .chip--area { min-width: 104px; }
+    .pidbir__actions { grid-template-columns: auto auto; justify-content: start; }
+  }
+  @media (min-width: 1024px) {
+    .pidbir__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); }
+    .pidbir__controls { grid-column: 1 / span 5; }
+    .pidbir__result { grid-column: 7 / -1; align-self: center; }
+    .pidbir__actions { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .pick__row--area { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proom__fill, .pnum, .pplan::after, .chip { transition: none; }
+    .chip:active { transform: none; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById("pidbir");
+  if (root) {
+    const ctaText = root.querySelector<HTMLElement>("[data-cta-text]");
+    const status = root.querySelector<HTMLElement>("[data-status]");
+    const typeName: Record<string, string> = { flat: "квартира", house: "будинок", office: "комерційне приміщення" };
+    const ctaBase: Record<string, string> = {
+      flat: "Підібрати кондиціонер",
+      house: "Підібрати кондиціонер чи опалення",
+      office: "Підібрати комерційний кондиціонер",
+    };
+    const update = () => {
+      const type = root.querySelector<HTMLInputElement>('input[name="room-type"]:checked')?.value ?? "flat";
+      const area = root.querySelector<HTMLInputElement>('input[name="room-area"]:checked')?.value;
+      const areaText = area ? (area === "70" ? "70+\u00A0м²" : `~${area}\u00A0м²`) : "";
+      if (ctaText) ctaText.textContent = area ? `${ctaBase[type]} для\u00A0${areaText}` : ctaBase[type];
+      if (status) {
+        const extra = type === "house" ? " Для будинку підкаже і щодо опалення." : "";
+        status.textContent = area
+          ? `Обрано: ${typeName[type]}, ${areaText}. Менеджер порахує точну потужність безкоштовно.${extra}`
+          : `Менеджер порахує точну потужність безкоштовно.${extra}`;
+      }
+    };
+    root.addEventListener("change", update);
+    update();
+    // Rooms of the first-screen plan preselect the same area here.
+    document.querySelectorAll<HTMLAnchorElement>("a[data-area]").forEach((a) => {
+      a.addEventListener("click", () => {
+        const input = root.querySelector<HTMLInputElement>(`#area-${a.dataset.area}`);
+        if (input) { input.checked = true; update(); }
+      });
+    });
+  }
+</script>

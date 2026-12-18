@@ -1,0 +1,86 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+// C-020 delivery, C-021 payment, C-017 monobank, C-019 warranty (no terms), C-022 returns.
+const legs = [
+  { where: "Київ", what: "доставка наступного дня" },
+  { where: "Передмістя", what: "12 грн за км від межі міста" },
+  { where: "Уся Україна", what: "Нова пошта у відділення або на адресу" },
+];
+---
+<Section id="umovy" rec="R-007" class="section umovy">
+  <div class="container">
+    <h2 class="section__title">Від складу до вашої кімнати</h2>
+    <p class="umovy__lead muted">Оплата, доставка, гарантія і повернення.</p>
+
+    <ul class="dim" aria-label="Доставка">
+      {legs.map((l, i) => (
+        <li class="dim__leg" data-reveal style={`--reveal-delay:${i * 50}ms`}>
+          <span class="dim__line" aria-hidden="true"></span>
+          <span class="dim__where">{l.where}</span>
+          <span class="dim__what">{l.what}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="terms">
+      <div class="terms__col">
+        <h3 class="terms__title">Оплата</h3>
+        <ul class="terms__list">
+          <li>Готівкою при доставці по Києву і передмістю</li>
+          <li>Безготівковий рахунок для фізичних і юридичних осіб</li>
+          <li>Покупка частинами від monobank без додаткових відсотків і прихованих платежів</li>
+          <li>Монтаж оплачується окремо, зазвичай наступного дня після доставки</li>
+        </ul>
+        <p class="terms__more"><FutureLink note={NOTE}>Оплата і доставка докладно</FutureLink></p>
+      </div>
+      <div class="terms__col">
+        <h3 class="terms__title">Гарантія і повернення</h3>
+        <ul class="terms__list">
+          <li>Гарантія окремо на техніку і на монтаж</li>
+          <li>Повернення протягом 14 днів, якщо монтаж не виконувався, а упаковка і товарний вигляд збережені</li>
+        </ul>
+        <p class="terms__slot">Ціну з монтажем і термін гарантії назве менеджер за один дзвінок.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .umovy__lead { margin-top: var(--s-3); font-size: var(--fs-20); }
+  /* Dimension line: a ruled segment with end ticks above each leg */
+  .dim { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-6); }
+  .dim__leg { position: relative; display: grid; gap: var(--s-1); padding-top: var(--s-5); }
+  .dim__line {
+    position: absolute; left: 0; right: 0; top: 0; height: 16px;
+    border-left: var(--line) solid var(--color-text); border-right: var(--line) solid var(--color-text);
+    transform-origin: 0 50%;
+  }
+  .dim__line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: var(--line); background: var(--color-text); }
+  .dim__where { font: 800 var(--fs-31)/1.05 var(--font-display); letter-spacing: -0.02em; }
+  .dim__what { color: var(--color-text-muted); }
+  /* Motion: the legs draw from the left edge instead of sliding */
+  :global(.js) .dim__leg[data-reveal]:not(.is-visible) { transform: none; }
+  :global(.js) .dim__leg[data-reveal]:not(.is-visible) .dim__line { transform: scaleX(0); }
+  .dim__line { transition: transform var(--dur) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+
+  .terms { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
+  .terms__title { font-size: var(--fs-25); line-height: 1.1; margin-bottom: var(--s-4); }
+  .terms__list { display: grid; gap: var(--s-3); max-width: 52ch; }
+  .terms__list li { padding-left: var(--s-5); position: relative; }
+  .terms__list li::before { content: ""; position: absolute; left: 0; top: .75em; width: 12px; height: var(--line); background: var(--color-accent); }
+  .terms__more { margin-top: var(--s-4); }
+  .terms__slot { margin-top: var(--s-5); padding: var(--s-4) var(--s-5); background: var(--color-bg-2); font-weight: 700; max-width: 52ch; border-left: var(--wall) solid var(--color-accent); }
+
+  @media (min-width: 768px) {
+    .dim { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .dim__leg { padding-right: var(--s-5); padding-left: var(--s-3); }
+    .dim__leg + .dim__leg .dim__line { border-left: 0; }
+    .terms { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-7); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dim__line { transition: none; }
+    :global(.js) .dim__leg[data-reveal]:not(.is-visible) .dim__line { transform: none; }
+  }
+</style>

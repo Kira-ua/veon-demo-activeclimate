@@ -1,0 +1,103 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { VIBER, NOTE } from "../data/site";
+// Directions from client.json business_lines (C-004), brands as text from C-011.
+const rooms = [
+  {
+    key: "cond", size: "big", title: "Кондиціонери",
+    items: ["Побутові: інверторні, неінверторні, мобільні", "Комерційні: касетні, канальні, підлогово-стельові", "Мульти-спліт системи"],
+    note: "Cooper&Hunter, Gree, Olmo, TCL та інші бренди",
+    link: "Усі кондиціонери",
+  },
+  {
+    key: "heat", size: "mid", title: "Опалення і теплові насоси", heat: true,
+    items: ["Теплові насоси повітря-вода і повітря-повітря", "Обігрівачі та конвектори", "Тепла підлога", "Котли і фанкойли"],
+    note: "Прорахунок потужності, доставка й монтаж",
+    link: "Усе для опалення",
+  },
+  { key: "air", size: "small", title: "Мікроклімат", items: ["Вентилятори", "Рекуператори PRANA", "Очищувачі, зволожувачі, осушувачі", "Мийки повітря"], link: "Мікроклімат" },
+  { key: "water", size: "small", title: "Вода і ванна", items: ["Фільтри для води", "Бойлери", "Змішувачі, душові стійки", "Рушникосушки"], link: "Вода і ванна" },
+  { key: "energy", size: "small", title: "Енергія і безпека", items: ["Генератори", "Реле і стабілізатори напруги", "Охоронні системи Ajax"], link: "Енергія і безпека" },
+];
+---
+<Section id="katalog" rec="R-006" class="section katalog">
+  <div class="container">
+    <div class="katalog__head">
+      <h2 class="section__title">Клімат, тепло, вода й енергія —&nbsp;в&nbsp;одному магазині</h2>
+      <p class="muted">Каталог техніки: кондиціонери, опалення, мікроклімат, вода і ванна, енергія і безпека. Доставка і монтаж у Києві.</p>
+    </div>
+    <ul class="flat">
+      {rooms.map((r, i) => (
+        <li class:list={["room", `room--${r.size}`, { "room--heat": r.heat }]} data-reveal style={`--reveal-delay:${i * 50}ms`}>
+          <h3 class="room__title">{r.title}</h3>
+          <ul class="room__list">
+            {r.items.map((it) => <li>{it}</li>)}
+          </ul>
+          {r.note && <p class="room__note">{r.note}</p>}
+          <div class="room__actions">
+            <FutureLink note={NOTE}>{r.link}</FutureLink>
+            <a class="link" href={VIBER}>Запитати у Viber</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .katalog__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .katalog__head p { max-width: 46ch; }
+  /* The flat: rooms share walls (the ink background shows through the gaps) */
+  .flat {
+    display: grid; gap: var(--wall); padding: var(--wall);
+    background: var(--color-text); grid-template-columns: minmax(0, 1fr);
+  }
+  .room {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-4);
+    padding: var(--s-5) var(--s-5) var(--s-4); background: var(--color-bg); min-width: 0;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  /* Highlighted walls on hover/focus: an overlay frame that only changes opacity */
+  .room::before {
+    content: ""; position: absolute; inset: calc(-1 * var(--wall)); border: var(--wall) solid var(--color-accent);
+    opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); pointer-events: none; z-index: 1;
+  }
+  /* Doorway: a 48 px gap in the bottom wall where the actions are */
+  .room::after {
+    content: ""; position: absolute; left: var(--s-5); bottom: calc(-1 * var(--wall)); width: 48px; height: var(--wall);
+    background: var(--color-bg); z-index: 2;
+  }
+  .room:hover, .room:focus-within { background: var(--color-bg-2); }
+  .room:hover::after, .room:focus-within::after { background: var(--color-bg-2); }
+  .room:hover::before, .room:focus-within::before { opacity: 1; }
+  .room__title { font-size: var(--fs-31); line-height: 1.05; max-width: 14ch; }
+  .room--heat .room__title { padding-top: var(--s-4); position: relative; }
+  .room--heat .room__title::before { content: ""; position: absolute; left: 0; top: 0; width: 64px; height: 6px; background: var(--color-heat); }
+  .room__list { display: grid; gap: var(--s-1); font-size: var(--fs-16); }
+  .room__list li { padding-left: var(--s-4); position: relative; }
+  .room__list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: var(--line); background: var(--color-text-muted); }
+  .room__note { font-size: var(--fs-16); color: var(--color-text-muted); }
+  .room__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-5); row-gap: var(--s-1); padding-top: var(--s-2); }
+  .room__actions :global(.future-link) { order: 2; }
+
+  @media (min-width: 768px) {
+    .flat { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .room { padding: var(--s-6) var(--s-6) var(--s-5); }
+    .room::after { left: var(--s-6); }
+    .room--big { grid-column: span 12; }
+    .room--mid { grid-column: span 12; }
+    .room--small { grid-column: span 4; }
+    .room--small .room__title { font-size: var(--fs-25); }
+  }
+  @media (min-width: 1024px) {
+    .katalog__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+    .room--big { grid-column: span 7; min-height: 400px; }
+    .room--mid { grid-column: span 5; }
+    .room--big .room__title, .room--mid .room__title { font-size: var(--fs-39); }
+    .room__list { font-size: var(--fs-18); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .room, .room::before { transition: none; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Pidbir from "../components/Pidbir.astro";
+import Katalog from "../components/Katalog.astro";
+import Montazh from "../components/Montazh.astro";
+import Umovy from "../components/Umovy.astro";
+import Opt from "../components/Opt.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { SOCIALS } from "../data/site";
+
+const title = "Кондиціонери та опалення з монтажем у Києві — Active Climate";
+const description = "Кондиціонери, теплові насоси й опалення з монтажем у Києві з 2009 року. Безкоштовний прорахунок потужності за 5 хвилин: 097 492 10 12, Viber, Telegram.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  name: "Active Climate",
+  alternateName: "Актив Клімат",
+  telephone: "+380974921012",
+  foundingDate: "2009",
+  areaServed: [{ "@type": "City", name: "Київ" }, { "@type": "Country", name: "Україна" }],
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-008">
+  <script slot="head" data-rec="SEO-R01" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Pidbir />
+  <Katalog />
+  <Montazh />
+  <Umovy />
+  <Opt />
+  <Kontakty />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { TEL } from "../data/site";
+---
+<Section id="opt" class="opt">
+  <div class="container opt__in">
+    <div>
+      <h2 class="opt__title">Оптом для будівельників і дизайнерів</h2>
+      <p class="opt__text">Кліматична та інженерна техніка під ваш об'єкт: кондиціонери, опалення, вентиляція, вода. Обсяг і умови обговоримо телефоном.</p>
+    </div>
+    <a class="btn" href={TEL}><Icon name="phone" /> Подзвонити щодо опту</a>
+  </div>
+</Section>
+
+<style>
+  :global(.opt) { background: var(--color-field); color: var(--color-text); --focus: var(--color-text); padding-block: var(--s-7); }
+  .opt__in { display: grid; gap: var(--s-5); align-items: end; }
+  .opt__title { font-size: var(--fs-h2); line-height: 1.04; max-width: 18ch; }
+  .opt__text { margin-top: var(--s-4); max-width: 52ch; }
+  @media (min-width: 1024px) {
+    .opt__in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); }
+  }
+</style>

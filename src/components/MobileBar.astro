@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { TEL, VIBER, TELEGRAM } from "../data/site";
+---
+<div class="mbar" data-rec="R-003,G-R002,S-R102">
+  <a class="mbar__a mbar__a--main" href={TEL}><Icon name="phone" size={20} /> Подзвонити</a>
+  <a class="mbar__a" href={VIBER}><Icon name="viber" size={20} /> Viber</a>
+  <a class="mbar__a" href={TELEGRAM}><Icon name="telegram" size={20} /> Telegram</a>
+</div>
+
+<style>
+  .mbar {
+    position: fixed; inset: auto 0 0 0; z-index: 40; height: var(--bar-h);
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr;
+    background: var(--color-night); color: var(--color-on-dark); --focus: var(--color-field);
+    transition: transform var(--dur-mid) var(--ease-out), opacity var(--dur-mid) var(--ease-out);
+  }
+  .mbar__a {
+    display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px;
+    color: inherit; text-decoration: none; font-weight: 700; font-size: var(--fs-14);
+    border-left: 1px solid var(--color-text-muted);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .mbar__a:first-child { border-left: 0; }
+  .mbar__a--main { background: var(--color-field); color: var(--color-text); }
+  .mbar__a:hover { background: var(--color-on-dark); color: var(--color-text); }
+  .mbar__a:focus-visible { outline-offset: -4px; }
+  @media (min-width: 768px) { .mbar { display: none; } }
+  @media (max-width: 767px) { :global(body) { padding-bottom: var(--bar-h); } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".mbar");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-shown", !e.isIntersecting), { threshold: 0 }).observe(hero);
+  } else bar?.classList.add("is-shown");
+</script>

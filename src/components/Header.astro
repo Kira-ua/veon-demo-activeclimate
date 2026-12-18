@@ -1,0 +1,142 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NAV, TEL, VIBER, TELEGRAM, PHONE_TEXT, NOTE } from "../data/site";
+---
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top">
+      <img src="/img/logo-active-climate.png" width="359" height="172" alt="Active Climate, на початок сторінки" fetchpriority="high" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи головної">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__lang">
+      <span class="hdr__lang-on" aria-current="true"><span aria-hidden="true">UA</span><span class="visually-hidden">Українська</span></span>
+      <FutureLink note={NOTE} class="hdr__lang-ru">RU</FutureLink>
+    </div>
+    <a class="hdr__phone num" href={TEL} data-rec="R-003,G-R002,S-R102">
+      <Icon name="phone" size={20} />
+      <span class="hdr__phone-text">{PHONE_TEXT}</span>
+      <span class="visually-hidden hdr__phone-sr">Подзвонити</span>
+    </a>
+    <a class="hdr__ico" href={VIBER} aria-label="Написати у Viber"><Icon name="viber" size={22} /></a>
+    <a class="hdr__ico" href={TELEGRAM} aria-label="Написати в Telegram"><Icon name="telegram" size={22} /></a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+      <span class="hdr__burger-open"><Icon name="menu" /></span>
+      <span class="hdr__burger-close"><Icon name="close" /></span>
+    </button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="container" aria-label="Меню">
+      <ul class="menu__list">
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="menu__channels">
+        <a class="btn" href={TEL}><Icon name="phone" /> <span class="num">Подзвонити {PHONE_TEXT}</span></a>
+        <div class="menu__pair">
+          <a class="btn btn--ghost" href={VIBER}><Icon name="viber" /> Viber</a>
+          <a class="btn btn--ghost" href={TELEGRAM}><Icon name="telegram" /> Telegram</a>
+        </div>
+        <p class="menu__lang muted">Зараз українська версія. <FutureLink note={NOTE}><span lang="ru">Русская версия</span></FutureLink></p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-rule); }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-2); height: var(--header-h); }
+  .hdr__logo { display: block; flex: none; margin-right: auto; padding: var(--s-1) 0; }
+  .hdr__logo img { width: auto; height: 48px; }
+  .hdr__nav, .hdr__lang { display: none; }
+  .hdr__nav ul { display: flex; gap: var(--s-1); }
+  .hdr__nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3);
+    font-size: var(--fs-16); text-decoration: none; color: var(--color-text);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-size: 0 2px; background-repeat: no-repeat; background-position: var(--s-3) calc(100% - 8px);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__nav a:hover { color: var(--color-accent); background-size: calc(100% - 2 * var(--s-3)) 2px; }
+  .hdr__lang { align-items: center; gap: var(--s-2); font-size: var(--fs-14); margin-inline: var(--s-3); }
+  .hdr__lang-on { font-weight: 700; padding: var(--s-1) var(--s-2); border: var(--line) solid var(--color-text); }
+  .hdr__phone {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-width: 44px; min-height: 44px; padding: 0 var(--s-2);
+    color: var(--color-text); text-decoration: none; font-weight: 700; font-size: var(--fs-18);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__phone:hover { color: var(--color-accent); }
+  .hdr__phone-text { display: none; }
+  .hdr__ico {
+    display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+    color: var(--color-text); border: var(--line) solid var(--color-text);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__ico:hover { background: var(--color-text); color: var(--color-bg); }
+  .hdr__burger {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    background: transparent; color: var(--color-text); border: var(--line) solid var(--color-text); border-radius: var(--radius); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__burger:hover { background: var(--color-text); color: var(--color-bg); }
+  .hdr__burger-close { display: none; }
+  .hdr__burger[aria-expanded="true"] .hdr__burger-open { display: none; }
+  .hdr__burger[aria-expanded="true"] .hdr__burger-close { display: inline-flex; }
+
+  @media (min-width: 600px) {
+    .hdr__phone-text { display: inline; }
+    .hdr__phone-sr { display: none; }
+    .hdr__ico { display: inline-flex; }
+    .hdr__in { gap: var(--s-3); }
+  }
+  @media (min-width: 1200px) {
+    .hdr__nav, .hdr__lang { display: flex; }
+    .hdr__burger { display: none; }
+    .hdr__logo { margin-right: var(--s-5); }
+    .hdr__nav { margin-right: auto; }
+  }
+
+  .menu {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; overflow-y: auto;
+    background: var(--color-bg); padding-block: var(--s-6) var(--s-7);
+  }
+  .menu[hidden] { display: none; }
+  .menu__list a {
+    display: flex; align-items: center; min-height: 56px;
+    font: 800 var(--fs-31)/1.1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; color: var(--color-text);
+    border-bottom: 1px solid var(--color-rule);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .menu__list a:hover { color: var(--color-accent); }
+  .menu__channels { display: grid; gap: var(--s-3); margin-top: var(--s-6); max-width: 480px; }
+  .menu__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
+  .menu__lang { font-size: var(--fs-14); margin-top: var(--s-3); }
+  @media (min-width: 1200px) { .menu { display: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".hdr__burger");
+  const menu = document.getElementById("menu");
+  if (btn && menu) {
+    const setOpen = (open: boolean, returnFocus = false) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+      if (open) menu.querySelector<HTMLElement>("a")?.focus();
+      else if (returnFocus) btn.focus();
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) setOpen(false, true);
+    });
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+  }
+</script>
